@@ -20,7 +20,7 @@ public class DatabaseManager {
     public static void init() {
         String createParticipants = "CREATE TABLE IF NOT EXISTS participants (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL)";
         String createEvents = "CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, date TEXT NOT NULL, capacity INTEGER NOT NULL)";
-        String createRegistrations = "CREATE TABLE IF NOT EXISTS registrations (id INTEGER PRIMARY KEY AUTOINCREMENT, event_id INTEGER NOT NULL, participant_id INTEGER NOT NULL, ticket_number TEXT UNIQUE NOT NULL)";
+        String createRegistrations = "CREATE TABLE IF NOT EXISTS registrations (id INTEGER PRIMARY KEY AUTOINCREMENT, event_id INTEGER NOT NULL, participant_id INTEGER NOT NULL, ticket_number TEXT UNIQUE NOT NULL, attended INTEGER DEFAULT 0)";
 
         try(Connection con = DriverManager.getConnection(URL);
             Statement stmt = con.createStatement()) {
@@ -71,7 +71,7 @@ public class DatabaseManager {
     }
 
     public static String registerParticipant(int eventId, String participantName) throws SQLException {
-        String checkCapacity = "SELECT capacity, (SELECT COUNT(*) FROM registrations WHERE event_id = ?) as taken FROM events WHERE event_id = ?";
+        String checkCapacity = "SELECT capacity, (SELECT COUNT(*) FROM registrations WHERE event_id = ?) as taken FROM events WHERE id = ?";
         int capacity = 0;
         int taken = 0;
 
@@ -106,7 +106,7 @@ public class DatabaseManager {
                 PreparedStatement pstmt = con.prepareStatement(createParticipant,  Statement.RETURN_GENERATED_KEYS)) {
                     pstmt.setString(1, participantName);
                     pstmt.executeUpdate();
-                    try(ResultSet rs = pstmt.executeQuery()) {
+                    try(ResultSet rs = pstmt.getGeneratedKeys()) {
                         if(rs.next()) participantId = rs.getInt(1);
                     }
             }
@@ -169,4 +169,34 @@ public class DatabaseManager {
 
         return events;
     }
+
+    public static List<String[]> getRegistrationsForEvent(int eventId) {
+        List<String[]> list = new ArrayList<>();
+
+        String sql = "SELECT p.name, r.ticket_number, r.attended FROM registrations r JOIN participants p ON r.participant_id = p.id WHERE r.event_id = ?";
+
+        try(Connection con = DriverManager.getConnection(URL);
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
+            pstmt.setInt(1, eventId);
+            try(ResultSet rs = pstmt.executeQuery()) {
+                while(rs.next()) {
+                    String status = rs.getInt("attended") == 1 ? "Present" : "Absent";
+                    list.add(new String[]{rs.getString("name"), rs.getString("ticket_number"), status});
+                }
+            }
+        } catch(SQLException e) {
+            System.err.println("Failed to get registrations: " + e.getMessage());
+        }
+        return list;
+    }
+
+    public static void checkInParticipant(String ticketNumber) throws SQLException {
+        String sql = "UPDATE registrations SET attended = 1 WHERE ticket_number = ?";
+        try(Connection con = DriverManager.getConnection(URL);
+            PreparedStatement pstmt = con.prepareStatement(sql)) {
+            pstmt.setString(1, ticketNumber);
+            pstmt.executeUpdate();
+        }
+    }
+
 }

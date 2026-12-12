@@ -80,6 +80,18 @@ public class EventManager {
         }
     }
 
+    public List<String[]> getAttendees(int eventId) {
+        return DatabaseManager.getRegistrationsForEvent(eventId);
+    }
+
+    public void checkInTicket(String ticket) throws InvalidInputException {
+        try {
+            DatabaseManager.checkInParticipant(ticket);
+        } catch (SQLException e) {
+            throw new InvalidInputException("Could not check in: " + e.getMessage());
+        }
+    }
+
     public List<Event> getAllEvents() {
         return DatabaseManager.getAllEvents();
     }
