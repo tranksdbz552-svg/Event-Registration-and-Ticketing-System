@@ -1,0 +1,4 @@
+# Ngujo's gitignore config
+out/
+*.class
+*.db

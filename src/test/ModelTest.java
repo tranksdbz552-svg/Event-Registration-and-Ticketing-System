@@ -1,3 +1,5 @@
+package test;
+
 import model.Participant;
 import model.Event;
 import java.time.LocalDate;
