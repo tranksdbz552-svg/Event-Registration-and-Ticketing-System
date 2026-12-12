@@ -45,7 +45,6 @@ public class DatabaseManager {
     }
 
     public static void saveEvent(String name, LocalDate date, int capacity) throws SQLException {
-        // FIXED: Added commas to the SQL query
         String insert = "INSERT INTO events (name, date, capacity) VALUES (?, ?, ?)";
 
         try(Connection con = DriverManager.getConnection(URL);
