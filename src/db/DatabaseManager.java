@@ -112,6 +112,20 @@ public class DatabaseManager {
             }
         }
 
+        if (participantId != -1) {
+            String checkDup = "SELECT COUNT(*) FROM registrations WHERE event_id = ? AND participant_id = ?";
+            try(Connection con = DriverManager.getConnection(URL);
+                PreparedStatement pstmt = con.prepareStatement(checkDup)) {
+                pstmt.setInt(1, eventId);
+                pstmt.setInt(2, participantId);
+                try(ResultSet rs = pstmt.executeQuery()) {
+                    if(rs.next() && rs.getInt(1) > 0) {
+                        throw new SQLException("Participant is already registered for this event!");
+                    }
+                }
+            }
+        }
+
         String createTicket = "INSERT INTO registrations (event_id, participant_id, ticket_number) VALUES (?, ?, ?)";
         String ticket = "TKT-" + (int) (Math.random() * 9000 + 1000);
 
