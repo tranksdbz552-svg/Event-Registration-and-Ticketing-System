@@ -32,7 +32,35 @@ The objectives of our system are:
 
 ## 5. Class Responsibilities
 
-*To be completed using the team's integrated Java classes.*
+In our system we use different Java classes to organize
+the program and separate or divide their responsibilities.
+
+### Person.java
+This interface defines the basic information about a person, such as their ID and name.
+
+### Participant.java
+This class represents a participant who can register
+for an event. It implements the Person interface.
+
+### Event.java
+This class stores event information, including the
+event ID, name, date, and maximum capacity.
+
+### EventManager.java
+This class handles event operations and checks user
+inputs before saving information.
+
+### DatabaseManager.java
+This class manages the connection to the SQLite database.
+It is responsible for saving and retrieving records.
+
+### InvalidInputException.java
+This class handles for invalid inputs by providing
+understandable error messages.
+
+### MainFrame.java
+This class provides the Java Swing interface where
+users can interact with the system.
 
 ## 6. System Workflow Diagram
 
