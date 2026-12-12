@@ -1,6 +1,0 @@
-
-# Ignore compiled Java files
-*.class
-
-# Ignore Java build folder
-bin/
