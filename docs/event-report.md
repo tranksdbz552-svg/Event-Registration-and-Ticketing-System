@@ -81,17 +81,19 @@ participant registration and ticketing operations.
 ## 6. System Workflow Diagram
 
 ```mermaid
-graph TD
-    User --> MainFrame
-    MainFrame --> EventPanel
-    MainFrame --> RegistrationPanel
-    EventPanel --> EventManager
-    RegistrationPanel --> EventManager
-    EventManager --> Models
-    EventManager --> DatabaseManager
-    DatabaseManager --> SQLite
+flowchart TD
+    A[Event Organizer] --> B[MainFrame]
+    B --> C[EventPanel]
+    B --> D[RegistrationPanel]
+    C --> E[EventManager]
+    D --> E
+    E --> F[DatabaseManager]
+    F --> G[(SQLite Database)]
+    E --> H[Model Classes]
+    H --> I[Event]
+    H --> J[Participant]
+    J -->|implements| K[Person]
 ```
-
 
 ## 7. Sample Ticketing and Attendance Reports
 
