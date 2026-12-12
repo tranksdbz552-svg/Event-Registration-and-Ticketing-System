@@ -76,7 +76,7 @@ public class EventManager {
         try {
             DatabaseManager.updateEvent(id, cleanName, date, capacity);
         } catch (SQLException e) {
-            throw new InvalidInputException("Database error: could not save event.");
+            throw new InvalidInputException(e.getMessage());
         }
     }
 

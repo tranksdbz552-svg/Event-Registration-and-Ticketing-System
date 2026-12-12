@@ -58,6 +58,20 @@ public class DatabaseManager {
     }
 
     public static void updateEvent(int id, String name, LocalDate date, int capacity) throws SQLException {
+        String countRegs = "SELECT COUNT(*) FROM registrations WHERE event_id = ?";
+        int registeredCount = 0;
+        try(Connection con = DriverManager.getConnection(URL);
+            PreparedStatement pstmt = con.prepareStatement(countRegs)) {
+            pstmt.setInt(1, id);
+            try(ResultSet rs = pstmt.executeQuery()) {
+                if(rs.next()) registeredCount = rs.getInt(1);
+            }
+        }
+
+        if (capacity < registeredCount) {
+            throw new SQLException(registeredCount + " participants are already registered. Capacity must be at least " + registeredCount + ".");
+        }
+
         String update = "UPDATE events SET name = ?, date = ?, capacity = ? WHERE id = ?";
 
         try(Connection con = DriverManager.getConnection(URL);
