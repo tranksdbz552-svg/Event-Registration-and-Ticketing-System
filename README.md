@@ -29,7 +29,7 @@ The system will allow users to create events, register participants, assign tick
 ## Team Members
 
 - Tranks Christian Rentucan 
-- Eil Crusher Ngujo
+- Eil Crisher Ngujo
 - Paul Mcartney Gabison
 
 ## Project Status

@@ -39,6 +39,17 @@ public class EventManager {
         }
     }
 
+    public String registerForEvent(int eventId, String participantName) throws InvalidInputException {
+        if (participantName == null || participantName.trim().isEmpty()) {
+            throw new InvalidInputException("Participant name cannot be blank!");
+        }
+        try {
+            return DatabaseManager.registerParticipant(eventId, participantName);
+        } catch (SQLException e) {
+            throw new InvalidInputException(e.getMessage());
+        }
+    }
+
     public void editEvent(int id, String name, String dateTxt, String capacityTxt) throws InvalidInputException {
         String cleanName = (name == null) ? "" : name.trim();
         if(cleanName.isEmpty()) {
@@ -65,7 +76,19 @@ public class EventManager {
         try {
             DatabaseManager.updateEvent(id, cleanName, date, capacity);
         } catch (SQLException e) {
-            throw new InvalidInputException("Database error: could not save event.");
+            throw new InvalidInputException(e.getMessage());
+        }
+    }
+
+    public List<String[]> getAttendees(int eventId) {
+        return DatabaseManager.getRegistrationsForEvent(eventId);
+    }
+
+    public void checkInTicket(String ticket) throws InvalidInputException {
+        try {
+            DatabaseManager.checkInParticipant(ticket);
+        } catch (SQLException e) {
+            throw new InvalidInputException("Could not check in: " + e.getMessage());
         }
     }
 
