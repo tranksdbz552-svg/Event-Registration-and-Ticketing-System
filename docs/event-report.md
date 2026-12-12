@@ -62,9 +62,38 @@ understandable error messages.
 This class provides the Java Swing interface where
 users can interact with the system.
 
+### MainFrame.java
+
+This class serves as the main window of the system.
+It organizes the different panels of the application.
+
+### EventPanel.java
+
+This class provides the interface for managing
+event information.
+
+### RegistrationPanel.java
+
+This class provides the interface for managing
+participant registration and ticketing operations.
+
+
 ## 6. System Workflow Diagram
 
-*To be added after reviewing MainFrame, EventManager, DatabaseManager, and the model classes.*
+```mermaid
+flowchart TD
+    A[Event Organizer] --> B[MainFrame]
+    B --> C[EventPanel]
+    B --> D[RegistrationPanel]
+    C --> E[EventManager]
+    D --> E
+    E --> F[DatabaseManager]
+    F --> G[(SQLite Database)]
+    E --> H[Model Classes]
+    H --> I[Event]
+    H --> J[Participant]
+    J -->|implements| K[Person]
+```
 
 ## 7. Sample Ticketing and Attendance Reports
 
