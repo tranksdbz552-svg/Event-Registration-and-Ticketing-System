@@ -1,0 +1,76 @@
+package model;
+
+import db.DatabaseManager;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeParseException;
+import java.sql.SQLException;
+import java.util.List;
+
+public class EventManager {
+
+    public void createEvent(String name, String dateTxt, String capacityTxt) throws InvalidInputException {
+        String cleanName = (name == null) ? "" : name.trim();
+        if(cleanName.isEmpty()) {
+            throw new InvalidInputException("Event name cannot be blank!");
+        }
+
+        int capacity;
+        try {
+            capacity = Integer.parseInt(capacityTxt);
+            if(capacity <= 0) {
+                throw new InvalidInputException("Capacity must be a whole positive number!");
+            }
+        } catch (NumberFormatException e) {
+            throw new InvalidInputException("Capacity must be a valid number!");
+        }
+
+        LocalDate date;
+        try {
+            date = LocalDate.parse(dateTxt.trim());
+        } catch (DateTimeParseException e) {
+            throw new InvalidInputException("Invalid date format. Please ue YYYY-MM-DD!");
+        }
+
+        try {
+            DatabaseManager.saveEvent(cleanName, date, capacity);
+        } catch (SQLException e) {
+            throw new InvalidInputException("Database error: could not save event.");
+        }
+    }
+
+    public void editEvent(int id, String name, String dateTxt, String capacityTxt) throws InvalidInputException {
+        String cleanName = (name == null) ? "" : name.trim();
+        if(cleanName.isEmpty()) {
+            throw new InvalidInputException("Event name cannot be blank!");
+        }
+
+        int capacity;
+        try {
+            capacity = Integer.parseInt(capacityTxt);
+            if(capacity <= 0) {
+                throw new InvalidInputException("Capacity must be a whole positive number!");
+            }
+        } catch (NumberFormatException e) {
+            throw new InvalidInputException("Capacity must be a valid number!");
+        }
+
+        LocalDate date;
+        try {
+            date = LocalDate.parse(dateTxt.trim());
+        } catch (DateTimeParseException e) {
+            throw new InvalidInputException("Invalid date format. Please ue YYYY-MM-DD!");
+        }
+
+        try {
+            DatabaseManager.updateEvent(id, cleanName, date, capacity);
+        } catch (SQLException e) {
+            throw new InvalidInputException("Database error: could not save event.");
+        }
+    }
+
+    public List<Event> getAllEvents() {
+        return DatabaseManager.getAllEvents();
+    }
+
+}
