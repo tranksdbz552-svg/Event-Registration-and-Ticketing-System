@@ -20,12 +20,14 @@ public class DatabaseManager {
     public static void init() {
         String createParticipants = "CREATE TABLE IF NOT EXISTS participants (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL)";
         String createEvents = "CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, date TEXT NOT NULL, capacity INTEGER NOT NULL)";
+        String createRegistrations = "CREATE TABLE IF NOT EXISTS registrations (id INTEGER PRIMARY KEY AUTOINCREMENT, event_id INTEGER NOT NULL, participant_id INTEGER NOT NULL, ticket_number TEXT UNIQUE NOT NULL)";
 
         try(Connection con = DriverManager.getConnection(URL);
             Statement stmt = con.createStatement()) {
 
             stmt.execute(createParticipants);
             stmt.execute(createEvents);
+            stmt.execute(createRegistrations);
             System.out.println("Database initialized: tables ready.");
         } catch (SQLException e) {
             System.err.println("Database initialization failed: " + e.getMessage());
@@ -66,6 +68,62 @@ public class DatabaseManager {
                 pstmt.setInt(4, id);
                 pstmt.executeUpdate();
         }
+    }
+
+    public static String registerParticipant(int eventId, String participantName) throws SQLException {
+        String checkCapacity = "SELECT capacity, (SELECT COUNT(*) FROM registrations WHERE event_id = ?) as taken FROM events WHERE event_id = ?";
+        int capacity = 0;
+        int taken = 0;
+
+        try(Connection con = DriverManager.getConnection(URL);
+            PreparedStatement pstmt = con.prepareStatement(checkCapacity)) {
+                pstmt.setInt(1, eventId);
+                pstmt.setInt(2, eventId);
+                try(ResultSet rs = pstmt.executeQuery()) {
+                    if(rs.next()) {
+                        capacity = rs.getInt("capacity");
+                        taken = rs.getInt("taken");
+                    }
+                }
+        }
+
+        if(taken >= capacity) throw new SQLException("Event capacity is full!");
+
+        String checkParticipant = "SELECT id FROM participants WHERE name = ?";
+        int participantId = -1;
+
+        try(Connection con = DriverManager.getConnection(URL);
+            PreparedStatement pstmt = con.prepareStatement(checkParticipant)) {
+            pstmt.setString(1, participantName);
+            try(ResultSet rs = pstmt.executeQuery()) {
+                if(rs.next()) participantId = rs.getInt("id");
+            }
+        }
+
+        String createParticipant = "INSERT INTO participants (name) VALUES (?)";
+        if(participantId == -1) {
+            try(Connection con = DriverManager.getConnection(URL);
+                PreparedStatement pstmt = con.prepareStatement(createParticipant,  Statement.RETURN_GENERATED_KEYS)) {
+                    pstmt.setString(1, participantName);
+                    pstmt.executeUpdate();
+                    try(ResultSet rs = pstmt.executeQuery()) {
+                        if(rs.next()) participantId = rs.getInt(1);
+                    }
+            }
+        }
+
+        String createTicket = "INSERT INTO registrations (event_id, participant_id, ticket_number) VALUES (?, ?, ?)";
+        String ticket = "TKT-" + (int) (Math.random() * 9000 + 1000);
+
+        try(Connection con = DriverManager.getConnection(URL);
+            PreparedStatement pstmt = con.prepareStatement(createTicket)) {
+                pstmt.setInt(1, eventId);
+                pstmt.setInt(2, participantId);
+                pstmt.setString(3, ticket);
+                pstmt.executeUpdate();
+        }
+
+        return ticket;
     }
 
     public static List<Participant> getAllParticipants() {

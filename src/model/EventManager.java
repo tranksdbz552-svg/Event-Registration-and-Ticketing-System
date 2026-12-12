@@ -39,6 +39,17 @@ public class EventManager {
         }
     }
 
+    public String registerForEvent(int eventId, String participantName) throws InvalidInputException {
+        if(participantName == null | participantName.trim().isEmpty()) {
+            throw new InvalidInputException("Participant name cannot be blank!");
+        }
+        try {
+            return DatabaseManager.registerParticipant(eventId, participantName);
+        } catch (SQLException e) {
+            throw new InvalidInputException(e.getMessage());
+        }
+    }
+
     public void editEvent(int id, String name, String dateTxt, String capacityTxt) throws InvalidInputException {
         String cleanName = (name == null) ? "" : name.trim();
         if(cleanName.isEmpty()) {
