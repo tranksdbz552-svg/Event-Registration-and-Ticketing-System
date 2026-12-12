@@ -1,0 +1,51 @@
+# Event Registration and Ticketing System
+
+## 1. Description of the project
+
+Our project is an Event Registration and Ticketing System based on Java, which will help the organizers to manage events and participants.
+
+The system is designed to make event registration easier by managing participant details, checking slot availability, issuing ticket numbers and recording attendance.
+
+## 2. Problem Statement
+
+Doing this manually can cause problems like duplicate registrations, missing participant records and overbooking.
+
+Our system aims to reduce such problems by providing an organized way of handling event information, participant registration and attendance.
+
+## 3. Intended Users
+
+- **Event Organizers** - Manage event details and participant registrations.
+- **School Staff** - Organize school activities, seminars, and other events.
+- **Event Participants** - Register for events and receive ticket numbers.
+
+## 4. Project Objectives
+
+The objectives of our system are:
+
+1. To create and manage event information.
+2. To register participants for available events.
+3. To prevent registration when an event reaches its maximum capacity.
+4. To generate a unique ticket number for each successful registration.
+5. To record and monitor event attendance.
+6. To display participant and attendance lists.
+7. To store event and registration records for future use.
+
+## 5. Class Responsibilities
+
+*To be completed using the team's integrated Java classes.*
+
+## 6. System Workflow Diagram
+
+*To be added after reviewing MainFrame, EventManager, DatabaseManager, and the model classes.*
+
+## 7. Sample Ticketing and Attendance Reports
+
+*Fictional sample records will be added here.*
+
+## 8. GUI Screenshots and Captions
+
+*Actual screenshots will be inserted after testing the integrated system.*
+
+## 9. Team Member Contributions
+
+*To be completed based on each member's actual contributions.*
