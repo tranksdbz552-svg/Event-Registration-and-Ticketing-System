@@ -40,7 +40,7 @@ public class EventManager {
     }
 
     public String registerForEvent(int eventId, String participantName) throws InvalidInputException {
-        if(participantName == null | participantName.trim().isEmpty()) {
+        if (participantName == null || participantName.trim().isEmpty()) {
             throw new InvalidInputException("Participant name cannot be blank!");
         }
         try {

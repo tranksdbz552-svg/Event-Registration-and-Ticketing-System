@@ -9,6 +9,7 @@ import java.sql.Statement;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.time.LocalDate;
 
 import model.Participant;
@@ -28,6 +29,7 @@ public class DatabaseManager {
             stmt.execute(createParticipants);
             stmt.execute(createEvents);
             stmt.execute(createRegistrations);
+            stmt.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_event_participant ON registrations(event_id, participant_id)");
             System.out.println("Database initialized: tables ready.");
         } catch (SQLException e) {
             System.err.println("Database initialization failed: " + e.getMessage());
@@ -140,7 +142,7 @@ public class DatabaseManager {
         }
 
         String createTicket = "INSERT INTO registrations (event_id, participant_id, ticket_number) VALUES (?, ?, ?)";
-        String ticket = "TKT-" + (int) (Math.random() * 9000 + 1000);
+        String ticket = "TKT-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
 
         try(Connection con = DriverManager.getConnection(URL);
             PreparedStatement pstmt = con.prepareStatement(createTicket)) {
@@ -218,11 +220,14 @@ public class DatabaseManager {
     }
 
     public static void checkInParticipant(String ticketNumber) throws SQLException {
-        String sql = "UPDATE registrations SET attended = 1 WHERE ticket_number = ?";
+        String sql = "UPDATE registrations SET attended = 1 WHERE ticket_number = ? AND attended = 0";
         try(Connection con = DriverManager.getConnection(URL);
             PreparedStatement pstmt = con.prepareStatement(sql)) {
             pstmt.setString(1, ticketNumber);
-            pstmt.executeUpdate();
+            int rows = pstmt.executeUpdate();
+            if (rows == 0) {
+                throw new SQLException("Ticket not found or already checked in!");
+            }
         }
     }
 
