@@ -5,13 +5,13 @@ import java.time.LocalDate;
 public class Event {
 
     // stores information about the event
-    private final String id;
+    private final int id;
     private String name;
     private LocalDate date;
     private int capacity;
 
     // constructor for creating an event
-    public Event(String id, String name, LocalDate date, int capacity) {
+    public Event(int id, String name, LocalDate date, int capacity) {
         this.id = id;
         this.name = name;
         this.date = date;
@@ -19,7 +19,7 @@ public class Event {
     }
 
     // getters
-    public String getId() {
+    public int getId() {
         return id;
     }
 
@@ -33,6 +33,19 @@ public class Event {
 
     public int getCapacity() {
         return capacity;
-   
+
+    }
+
+    // setters
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setDate(LocalDate date) {
+        this.date = date;
+    }
+
+    public void setCapacity(int capacity) {
+        this.capacity = capacity;
     }
 }
