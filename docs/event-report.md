@@ -130,9 +130,71 @@ Expected error message:
 The records above are sample data. Actual results
 will be documented after testing the application.
 
+
 ## 8. GUI Screenshots and Captions
 
-*Actual screenshots will be inserted after testing the integrated system.*
+The following screenshots show the actual results
+of our team's application testing.
+
+### 8.1 Entering Event Information
+
+![Event Form](images/event-before.png)
+
+Figure 2. The organizer enters the event name,
+date, and initial capacity using the event form.
+
+### 8.2 Saved Event
+
+![Saved Event](images/event-created.png)
+
+Figure 3. The Design Talk event appears in the
+event table with ID 1, a date of December 20,
+2026, and a saved capacity of three participants.
+
+### 8.3 First Participant Registration
+
+![First Registration](images/ticket-1.png)
+
+Figure 4. Tranks Christian Rentucan successfully
+registered and received ticket TKT-CFE786B4.
+
+### 8.4 Second Participant Registration
+
+![Second Registration](images/tickets.png)
+
+Figure 5. Paul Gabison successfully registered
+and received ticket TKT-9382AC82.
+
+### 8.5 Third Participant Registration
+
+![Third Registration](images/ticket-3.png)
+
+Figure 6. Eil Crisher Ngujo successfully registered
+and received ticket TKT-804FCEE5.
+
+### 8.6 Participant List
+
+![Participant List](images/participants.png)
+
+Figure 7. The system displays all three registered
+participants with their respective ticket numbers.
+Their initial attendance status is Absent.
+
+### 8.7 Attendance Recording
+
+![Attendance Recording](images/attendance.png)
+
+Figure 8. Tranks and Paul were marked as Present,
+while Eil remained Absent.
+
+### 8.8 Event Capacity Validation
+
+![Capacity Validation](images/full-event.png)
+
+Figure 9. The system rejected the fourth participant
+because the event had already reached its maximum
+capacity. It displayed the message "Event capacity
+is full!"
 
 ## 9. Team Member Contributions
 
