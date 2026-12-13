@@ -198,4 +198,37 @@ is full!"
 
 ## 9. Team Member Contributions
 
-*To be completed based on each member's actual contributions.*
+### Paul Mcartney Gabison
+
+- Created the initial Person, Participant,
+  and Event model classes.
+- Created ModelTest.java to test the model classes.
+- Prepared the project documentation.
+- Created the system workflow diagram.
+- Organized the sample reports and GUI screenshots.
+- Participated in reviewing the team's code.
+
+### Eil Crisher Ngujo
+
+- Developed the SQLite database integration.
+- Created DatabaseManager and EventManager.
+- Implemented event validation and capacity checking.
+- Developed participant registration, ticket
+  generation, and attendance recording.
+- Created test cases for the system.
+- Provided screenshots of the application testing.
+
+### Tranks Christian Rentucan
+
+- Developed the graphical user interface using
+  Java Swing.
+- Created MainFrame, EventPanel, and
+  RegistrationPanel.
+- Designed the event and registration forms.
+- Organized the interface for easier navigation.
+- Worked on connecting the GUI to the system backend.
+
+Each member contributed to the development of
+the system through coding, testing, documentation,
+and collaboration using this GitHub.
+
