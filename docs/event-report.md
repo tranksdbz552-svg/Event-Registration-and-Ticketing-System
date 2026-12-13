@@ -99,9 +99,47 @@ The DatabaseManager saves and retrieves information
 from the SQLite database. The model classes represent
 the event and participant information.
 
+
 ## 7. Sample Ticketing and Attendance Reports
 
-*Fictional sample records will be added here.*
+The following fictional records demonstrate how
+our system is expected to handle registration,
+ticketing, and attendance.
+
+### Event Information
+
+| Information | Details |
+|---|---|
+| Event Name | Design Talk |
+| Event Date | December 20, 2026 |
+| Maximum Capacity | 2 |
+| Registered Participants | 2 |
+| Remaining Slots | 0 |
+
+### Participant List
+
+| Name | Ticket Number | Status |
+|---|---|---|
+| Ana | TKT-A12B34CD | Present |
+| Ben | TKT-E56F78AB | Absent |
+
+### Attendance List
+
+| Name | Ticket Number | Status |
+|---|---|---|
+| Ana | TKT-A12B34CD | Present |
+
+### Event Capacity
+
+Since the event has a maximum capacity of two
+participants, another registration should not
+be accepted.
+
+Expected error message:
+"Event capacity is full!"
+
+The records above are sample data. Actual results
+will be documented after testing the application.
 
 ## 8. GUI Screenshots and Captions
 
