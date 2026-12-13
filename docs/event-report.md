@@ -74,21 +74,10 @@ participant registration and ticketing operations.
 
 ## 6. System Workflow Diagram
 
-```mermaid
-graph TD
-    A[Event Organizer] --> B[MainFrame]
-    B --> C[EventPanel]
-    B --> D[RegistrationPanel]
-    C --> E[EventManager]
-    D --> E
-    E --> F[DatabaseManager]
-    F --> G[(SQLite Database)]
-    E --> H[Event]
-    F --> H
-    F --> I[Participant]
-    I -->|implements| J[Person]
-```
-Figure 1. System Workflow Diagram
+![System Workflow Diagram](images/workflow.png)
+
+Figure 1. System workflow of our Event Registration and Ticketing System.
+
 
 The user interacts with the system through MainFrame.
 The EventPanel is used to manage events, while the
